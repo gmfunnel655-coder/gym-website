@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IRONCLAD BARBELL CLUB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black: #0D0D0C;
+    --charcoal: #1A1816;
+    --charcoal-2: #221F1C;
+    --chalk: #E8E3DA;
+    --chalk-dim: #BFB9AD;
+    --steel: #5C5650;
+    --iron-red: #8B1E1E;
+    --iron-red-bright: #B82A2A;
+    --brass: #C9A646;
+    --line: rgba(232,227,218,0.12);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  body{
+    background:var(--black);
+    color:var(--chalk);
+    font-family:'Oswald', sans-serif;
+    font-weight:300;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,.display{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    line-height:0.95;
+  }
+
+  .mono{
+    font-family:'JetBrains Mono', monospace;
+  }
+
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+
+  ::selection{background:var(--iron-red); color:var(--chalk);}
+
+  :focus-visible{
+    outline:2px solid var(--brass);
+    outline-offset:3px;
+  }
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    background:rgba(13,13,12,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1180px;
+    margin:0 auto;
+    padding:18px 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .logo{
+    font-family:'Anton', sans-serif;
+    font-size:1.3rem;
+    letter-spacing:0.03em;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .logo .dot{color:var(--iron-red-bright);}
+  .nav-links{
+    display:flex;
+    gap:36px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.78rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+  }
+  .nav-links a{
+    color:var(--chalk-dim);
+    position:relative;
+    padding-bottom:4px;
+    transition:color 0.2s;
+  }
+  .nav-links a:hover{color:var(--chalk);}
+  .nav-links a::after{
+    content:'';
+    position:absolute;
+    bottom:0; left:0;
+    width:0; height:1px;
+    background:var(--iron-red-bright);
+    transition:width 0.25s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.75rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    border:1px solid var(--chalk);
+    padding:9px 18px;
+    transition:all 0.2s;
+  }
+  .nav-cta:hover{background:var(--chalk); color:var(--black);}
+  .nav-toggle{display:none;}
+
+  @media (max-width:860px){
+    .nav-links{display:none;}
+    .nav-cta{display:none;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    position:relative;
+    padding:140px 0 80px;
+    background:
+      radial-gradient(ellipse 900px 500px at 75% 20%, rgba(139,30,30,0.18), transparent 60%),
+      linear-gradient(180deg, var(--black) 0%, var(--charcoal) 100%);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(232,227,218,0.025) 0px, rgba(232,227,218,0.025) 1px, transparent 1px, transparent 80px),
+      repeating-linear-gradient(90deg, rgba(232,227,218,0.025) 0px, rgba(232,227,218,0.025) 1px, transparent 1px, transparent 80px);
+    pointer-events:none;
+  }
+  .hero-inner{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+    position:relative;
+    width:100%;
+  }
+  .hero-eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    color:var(--iron-red-bright);
+    margin-bottom:24px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .hero-eyebrow::before{
+    content:'';
+    width:28px; height:1px;
+    background:var(--iron-red-bright);
+  }
+  .hero h1{
+    font-size:clamp(3rem, 9vw, 7.2rem);
+    color:var(--chalk);
+    margin-bottom:8px;
+  }
+  .hero h1 .stroke{
+    -webkit-text-stroke:1.5px var(--chalk);
+    color:transparent;
+  }
+  .hero-sub{
+    max-width:520px;
+    font-size:1.1rem;
+    color:var(--chalk-dim);
+    font-weight:300;
+    margin:28px 0 40px;
+  }
+  .hero-actions{
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+    margin-bottom:64px;
+  }
+  .btn-primary{
+    background:var(--iron-red);
+    color:var(--chalk);
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.85rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    padding:17px 32px;
+    border:1px solid var(--iron-red);
+    transition:all 0.2s;
+  }
+  .btn-primary:hover{background:var(--iron-red-bright); border-color:var(--iron-red-bright);}
+  .btn-secondary{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.85rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    padding:17px 32px;
+    border:1px solid var(--steel);
+    color:var(--chalk);
+    transition:all 0.2s;
+  }
+  .btn-secondary:hover{border-color:var(--chalk);}
+
+  /* Barbell loader signature */
+  .barbell-rig{
+    display:flex;
+    align-items:center;
+    gap:0;
+    height:64px;
+  }
+  .sleeve{
+    width:36px;
+    height:14px;
+    background:var(--steel);
+    border-radius:2px;
+  }
+  .bar{
+    flex:1;
+    max-width:340px;
+    height:6px;
+    background:linear-gradient(180deg, #7a756c, #3a3733);
+    position:relative;
+  }
+  .plates{
+    display:flex;
+    align-items:center;
+  }
+  .plate{
+    border-radius:6px;
+    background:var(--charcoal-2);
+    border:2px solid var(--steel);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'JetBrains Mono', monospace;
+    color:var(--chalk-dim);
+    font-weight:700;
+    margin-left:-2px;
+    opacity:0;
+    transform:translateX(-30px);
+    animation:loadPlate 0.5s ease forwards;
+  }
+  .plate.p45{width:58px; height:58px; font-size:0.95rem; background:var(--iron-red); border-color:var(--iron-red-bright); color:var(--chalk); animation-delay:0.1s;}
+  .plate.p25{width:50px; height:50px; font-size:0.8rem; animation-delay:0.25s;}
+  .plate.p10{width:38px; height:38px; font-size:0.65rem; animation-delay:0.4s;}
+  .plate.p5{width:30px; height:30px; font-size:0.55rem; animation-delay:0.55s;}
+  .plate.collar{width:14px; height:24px; border-radius:3px; background:var(--steel); border:none; animation-delay:0.7s;}
+
+  @keyframes loadPlate{
+    to{opacity:1; transform:translateX(0);}
+  }
+
+  .hero-stats{
+    display:flex;
+    gap:0;
+    border-top:1px solid var(--line);
+    padding-top:0;
+  }
+  .stat-block{
+    flex:1;
+    padding:24px 28px 0 0;
+    border-right:1px solid var(--line);
+  }
+  .stat-block:last-child{border-right:none;}
+  .stat-num{
+    font-family:'Anton', sans-serif;
+    font-size:2.4rem;
+    color:var(--brass);
+    line-height:1;
+  }
+  .stat-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.7rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--chalk-dim);
+    margin-top:8px;
+  }
+
+  @media (max-width:700px){
+    .hero-stats{flex-wrap:wrap;}
+    .stat-block{flex:1 1 50%; border-right:none; margin-bottom:20px;}
+  }
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{padding:120px 0;}
+  .section-head{
+    margin-bottom:64px;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+  .section-eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    color:var(--iron-red-bright);
+    margin-bottom:18px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .section-eyebrow::before{content:''; width:28px; height:1px; background:var(--iron-red-bright);}
+  .section-head h2{
+    font-size:clamp(2.2rem, 4.5vw, 3.6rem);
+    color:var(--chalk);
+  }
+  .section-head p{
+    max-width:340px;
+    color:var(--chalk-dim);
+    font-size:0.98rem;
+  }
+
+  /* plate-math divider — signature structural device */
+  .plate-divider{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin:0 0 56px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    color:var(--steel);
+    letter-spacing:0.05em;
+  }
+  .plate-divider .seg{
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .plate-divider .num{
+    color:var(--chalk-dim);
+    border:1px solid var(--line);
+    border-radius:50%;
+    width:26px; height:26px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:0.65rem;
+  }
+  .plate-divider .bar-seg{
+    flex:1;
+    height:1px;
+    background:var(--line);
+  }
+
+  /* ---------- ABOUT ---------- */
+  #about{background:var(--charcoal);}
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:72px;
+    align-items:start;
+  }
+  .about-copy p{
+    color:var(--chalk-dim);
+    margin-bottom:22px;
+    font-size:1.02rem;
+    max-width:520px;
+  }
+  .about-copy p:first-child{
+    font-size:1.2rem;
+    color:var(--chalk);
+    font-weight:400;
+  }
+  .principles{
+    display:flex;
+    flex-direction:column;
+    gap:0;
+    border-top:1px solid var(--line);
+  }
+  .principle{
+    display:grid;
+    grid-template-columns:60px 1fr;
+    gap:20px;
+    padding:26px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .principle .pnum{
+    font-family:'JetBrains Mono', monospace;
+    color:var(--iron-red-bright);
+    font-size:0.85rem;
+    padding-top:3px;
+  }
+  .principle h3{
+    font-family:'Oswald', sans-serif;
+    font-weight:600;
+    text-transform:none;
+    font-size:1.1rem;
+    color:var(--chalk);
+    margin-bottom:6px;
+    letter-spacing:0;
+  }
+  .principle p{
+    color:var(--chalk-dim);
+    font-size:0.92rem;
+  }
+
+  @media (max-width:860px){
+    .about-grid{grid-template-columns:1fr; gap:48px;}
+  }
+
+  /* ---------- CLASSES ---------- */
+  .class-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .class-card{
+    background:var(--black);
+    padding:36px 32px;
+    transition:background 0.25s;
+    position:relative;
+  }
+  .class-card:hover{background:var(--charcoal-2);}
+  .class-load{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    color:var(--brass);
+    letter-spacing:0.06em;
+    margin-bottom:18px;
+  }
+  .class-card h3{
+    font-size:1.5rem;
+    color:var(--chalk);
+    margin-bottom:14px;
+  }
+  .class-card p{
+    color:var(--chalk-dim);
+    font-size:0.92rem;
+    margin-bottom:22px;
+    min-height:66px;
+  }
+  .class-meta{
+    display:flex;
+    justify-content:space-between;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    color:var(--steel);
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    border-top:1px solid var(--line);
+    padding-top:16px;
+  }
+
+  @media (max-width:860px){
+    .class-grid{grid-template-columns:1fr;}
+  }
+
+  /* schedule strip */
+  .schedule{
+    margin-top:1px;
+    border:1px solid var(--line);
+    border-top:none;
+    overflow-x:auto;
+  }
+  table.sched{
+    width:100%;
+    border-collapse:collapse;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.82rem;
+    min-width:680px;
+  }
+  table.sched th{
+    text-align:left;
+    padding:16px 20px;
+    color:var(--steel);
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    font-size:0.7rem;
+    font-weight:400;
+    border-bottom:1px solid var(--line);
+  }
+  table.sched td{
+    padding:16px 20px;
+    color:var(--chalk-dim);
+    border-bottom:1px solid var(--line);
+  }
+  table.sched tr:last-child td{border-bottom:none;}
+  table.sched td.day{color:var(--chalk); font-weight:500;}
+  table.sched tr:hover td{background:var(--charcoal-2); color:var(--chalk);}
+
+  /* ---------- TRAINERS ---------- */
+  #trainers{background:var(--charcoal);}
+  .trainer-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:40px;
+  }
+  .trainer-card{
+    border:1px solid var(--line);
+  }
+  .trainer-photo{
+    aspect-ratio:4/5;
+    background:
+      linear-gradient(160deg, var(--charcoal-2), var(--black)),
+      repeating-linear-gradient(45deg, rgba(232,227,218,0.03) 0px, rgba(232,227,218,0.03) 2px, transparent 2px, transparent 14px);
+    display:flex;
+    align-items:flex-end;
+    padding:20px;
+    position:relative;
+  }
+  .trainer-mono{
+    font-family:'Anton', sans-serif;
+    font-size:5rem;
+    color:rgba(232,227,218,0.06);
+    position:absolute;
+    top:14px; right:18px;
+    line-height:1;
+  }
+  .trainer-best{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.78rem;
+    color:var(--brass);
+  }
+  .trainer-info{padding:22px 24px 26px;}
+  .trainer-info h3{
+    font-family:'Oswald', sans-serif;
+    font-weight:600;
+    font-size:1.2rem;
+    text-transform:none;
+    letter-spacing:0;
+    color:var(--chalk);
+    margin-bottom:4px;
+  }
+  .trainer-role{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    color:var(--iron-red-bright);
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    margin-bottom:14px;
+  }
+  .trainer-info p.bio{
+    color:var(--chalk-dim);
+    font-size:0.88rem;
+  }
+
+  @media (max-width:860px){
+    .trainer-grid{grid-template-columns:1fr; max-width:380px; margin:0 auto;}
+  }
+
+  /* ---------- PRICING / JOIN ---------- */
+  .pricing-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:24px;
+  }
+  .price-card{
+    border:1px solid var(--line);
+    padding:40px 32px;
+    display:flex;
+    flex-direction:column;
+  }
+  .price-card.featured{
+    border-color:var(--iron-red);
+    background:linear-gradient(180deg, rgba(139,30,30,0.08), transparent 40%);
+    position:relative;
+  }
+  .price-tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.7rem;
+    color:var(--brass);
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    position:absolute;
+    top:-1px; right:-1px;
+    background:var(--brass);
+    color:var(--black);
+    padding:6px 14px;
+    font-weight:700;
+  }
+  .price-card h3{
+    font-family:'Oswald', sans-serif;
+    text-transform:none;
+    letter-spacing:0;
+    font-weight:500;
+    font-size:1rem;
+    color:var(--chalk-dim);
+    margin-bottom:18px;
+  }
+  .price-amount{
+    font-family:'Anton', sans-serif;
+    font-size:3rem;
+    color:var(--chalk);
+    margin-bottom:4px;
+  }
+  .price-amount span{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.95rem;
+    color:var(--chalk-dim);
+  }
+  .price-period{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.75rem;
+    color:var(--steel);
+    margin-bottom:28px;
+  }
+  .price-features{
+    list-style:none;
+    margin-bottom:32px;
+    flex:1;
+  }
+  .price-features li{
+    font-size:0.9rem;
+    color:var(--chalk-dim);
+    padding:10px 0;
+    border-top:1px solid var(--line);
+    display:flex;
+    gap:10px;
+  }
+  .price-features li::before{content:'+'; color:var(--iron-red-bright); font-family:'JetBrains Mono', monospace;}
+  .price-btn{
+    text-align:center;
+    padding:15px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.8rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    border:1px solid var(--chalk);
+    transition:all 0.2s;
+  }
+  .price-btn:hover{background:var(--chalk); color:var(--black);}
+  .price-card.featured .price-btn{background:var(--iron-red); border-color:var(--iron-red); color:var(--chalk);}
+  .price-card.featured .price-btn:hover{background:var(--iron-red-bright); border-color:var(--iron-red-bright);}
+
+  @media (max-width:860px){
+    .pricing-grid{grid-template-columns:1fr; max-width:420px; margin:0 auto;}
+  }
+
+  /* ---------- CONTACT ---------- */
+  #contact{background:var(--charcoal);}
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:72px;
+  }
+  .contact-info h2{
+    font-size:clamp(2.2rem, 4.5vw, 3.2rem);
+    color:var(--chalk);
+    margin-bottom:24px;
+  }
+  .contact-info p.lead{
+    color:var(--chalk-dim);
+    margin-bottom:40px;
+    max-width:440px;
+  }
+  .info-row{
+    display:flex;
+    gap:18px;
+    padding:18px 0;
+    border-top:1px solid var(--line);
+  }
+  .info-row:last-of-type{border-bottom:1px solid var(--line);}
+  .info-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.7rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--steel);
+    width:100px;
+    flex-shrink:0;
+    padding-top:2px;
+  }
+  .info-val{color:var(--chalk); font-size:0.98rem;}
+  .info-val span{display:block; color:var(--chalk-dim); font-size:0.88rem; margin-top:2px;}
+
+  form{display:flex; flex-direction:column; gap:18px;}
+  .field{display:flex; flex-direction:column; gap:8px;}
+  .field label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.7rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--chalk-dim);
+  }
+  .field input, .field select, .field textarea{
+    background:var(--black);
+    border:1px solid var(--line);
+    color:var(--chalk);
+    padding:14px 16px;
+    font-family:'Oswald', sans-serif;
+    font-size:0.95rem;
+    font-weight:300;
+    transition:border-color 0.2s;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    border-color:var(--iron-red-bright);
+    outline:none;
+  }
+  .field textarea{resize:vertical; min-height:100px;}
+  .submit-btn{
+    margin-top:8px;
+    background:var(--iron-red);
+    color:var(--chalk);
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.85rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    padding:17px;
+    border:1px solid var(--iron-red);
+    cursor:pointer;
+    transition:all 0.2s;
+  }
+  .submit-btn:hover{background:var(--iron-red-bright); border-color:var(--iron-red-bright);}
+  .form-note{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    color:var(--steel);
+    margin-top:-4px;
+  }
+
+  @media (max-width:860px){
+    .contact-grid{grid-template-columns:1fr; gap:48px;}
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top:1px solid var(--line);
+    padding:48px 0;
+  }
+  .footer-inner{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:20px;
+  }
+  .footer-logo{
+    font-family:'Anton', sans-serif;
+    font-size:1.1rem;
+  }
+  .footer-logo .dot{color:var(--iron-red-bright);}
+  .footer-meta{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    color:var(--steel);
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+  }
+  .footer-links{
+    display:flex;
+    gap:24px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.75rem;
+    color:var(--chalk-dim);
+  }
+  .footer-links a:hover{color:var(--chalk);}
+
+  /* reveal-on-scroll */
+  .reveal{
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.in{
+    opacity:1;
+    transform:translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">IRONCLAD<span class="dot">.</span></div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#classes">Training</a>
+      <a href="#trainers">Coaches</a>
+      <a href="#pricing">Membership</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="nav-cta">Book a Tour</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Karachi's Barbell Club — Est. 2019</div>
+    <h1>Load <span class="stroke">the</span><br>bar.</h1>
+    <p class="hero-sub">A powerlifting gym built around the squat, bench, and deadlift — proper coaching, real plates, and a program that gets you stronger every single block.</p>
+
+    <div class="hero-actions">
+      <a href="#pricing" class="btn-primary">Start Training</a>
+      <a href="#about" class="btn-secondary">How We Train</a>
+    </div>
+
+    <div class="barbell-rig" aria-hidden="true">
+      <div class="sleeve"></div>
+      <div class="plates">
+        <div class="plate p45">45</div>
+        <div class="plate p25">25</div>
+        <div class="plate p10">10</div>
+        <div class="plate p5">5</div>
+        <div class="plate collar"></div>
+      </div>
+      <div class="bar"></div>
+      <div class="plates">
+        <div class="plate collar"></div>
+        <div class="plate p5">5</div>
+        <div class="plate p10">10</div>
+        <div class="plate p25">25</div>
+        <div class="plate p45">45</div>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-block">
+        <div class="stat-num mono">7</div>
+        <div class="stat-label">Years Coaching Lifters</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-num mono">240+</div>
+        <div class="stat-label">Active Members</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-num mono">38</div>
+        <div class="stat-label">Competition PRs This Year</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-num mono">5AM–11PM</div>
+        <div class="stat-label">Open Daily</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="section-eyebrow">The Approach</div>
+    <div class="about-grid">
+      <div class="about-copy reveal">
+        <p>We're not a globo-gym with a squat rack in the corner. Ironclad is built around three lifts and the coaching it takes to get them right.</p>
+        <p>Every member trains on a program, not a whim. We test maxes, run blocks, and track every set so progress is visible on paper, not just felt in the gym.</p>
+        <p>Whether you're chasing your first 100kg squat or prepping for a national meet, the standard here is the same: technique first, intensity earned.</p>
+      </div>
+      <div class="principles reveal">
+        <div class="principle">
+          <div class="pnum mono">45kg</div>
+          <div>
+            <h3>Technique before load</h3>
+            <p>Every new member starts on an empty bar. Form is locked in before a single plate goes on.</p>
+          </div>
+        </div>
+        <div class="principle">
+          <div class="pnum mono">25kg</div>
+          <div>
+            <h3>Programmed, not improvised</h3>
+            <p>Linear and block periodization built around your current maxes — no random workout-of-the-day guesswork.</p>
+          </div>
+        </div>
+        <div class="principle">
+          <div class="pnum mono">10kg</div>
+          <div>
+            <h3>Coached, every session</h3>
+            <p>A certified coach is on the floor at all times, watching bar path and bracing — not just running the front desk.</p>
+          </div>
+        </div>
+        <div class="principle">
+          <div class="pnum mono">5kg</div>
+          <div>
+            <h3>Built for meets</h3>
+            <p>We peak lifters for competition: openers, attempt selection, and meet-day strategy included.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLASSES / TRAINING -->
+<section id="classes">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Training Blocks</div>
+        <h2>Pick your program.</h2>
+      </div>
+      <p>Every block runs 8–12 weeks and ends with a max-out session so you always know exactly where you stand.</p>
+    </div>
+
+    <div class="class-grid reveal">
+      <div class="class-card">
+        <div class="class-load mono">LOAD // BEGINNER</div>
+        <h3>Foundations</h3>
+        <p>Linear progression on squat, bench, and deadlift. Built for lifters in their first year under the bar.</p>
+        <div class="class-meta">
+          <span>3x/week</span>
+          <span>8 WEEKS</span>
+        </div>
+      </div>
+      <div class="class-card">
+        <div class="class-load mono">LOAD // INTERMEDIATE</div>
+        <h3>Strength Block</h3>
+        <p>Wave-loaded programming with accessory work targeting your specific sticking points.</p>
+        <div class="class-meta">
+          <span>4x/week</span>
+          <span>10 WEEKS</span>
+        </div>
+      </div>
+      <div class="class-card">
+        <div class="class-load mono">LOAD // COMPETITIVE</div>
+        <h3>Meet Prep</h3>
+        <p>Peaking cycle with attempt selection, openers, and full meet-day simulation.</p>
+        <div class="class-meta">
+          <span>5x/week</span>
+          <span>12 WEEKS</span>
+        </div>
+      </div>
+      <div class="class-card">
+        <div class="class-load mono">LOAD // ACCESSORY</div>
+        <h3>Hypertrophy Hour</h3>
+        <p>Volume-focused accessory training to build the muscle that supports your total.</p>
+        <div class="class-meta">
+          <span>2x/week</span>
+          <span>OPEN</span>
+        </div>
+      </div>
+      <div class="class-card">
+        <div class="class-load mono">LOAD // TECHNICAL</div>
+        <h3>Form Clinic</h3>
+        <p>Small-group session breaking down bracing, bar path, and setup on all three lifts.</p>
+        <div class="class-meta">
+          <span>1x/week</span>
+          <span>OPEN</span>
+        </div>
+      </div>
+      <div class="class-card">
+        <div class="class-load mono">LOAD // OPEN FLOOR</div>
+        <h3>Open Platform</h3>
+        <p>Unstructured platform time for members running their own program or recovering between blocks.</p>
+        <div class="class-meta">
+          <span>DAILY</span>
+          <span>OPEN</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="schedule reveal">
+      <table class="sched">
+        <thead>
+          <tr>
+            <th>Day</th>
+            <th>06:00</th>
+            <th>09:00</th>
+            <th>17:00</th>
+            <th>19:00</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="day">Mon</td>
+            <td>Foundations</td>
+            <td>Open Platform</td>
+            <td>Strength Block</td>
+            <td>Meet Prep</td>
+          </tr>
+          <tr>
+            <td class="day">Tue</td>
+            <td>Open Platform</td>
+            <td>Form Clinic</td>
+            <td>Hypertrophy Hour</td>
+            <td>Strength Block</td>
+          </tr>
+          <tr>
+            <td class="day">Wed</td>
+            <td>Foundations</td>
+            <td>Open Platform</td>
+            <td>Meet Prep</td>
+            <td>Strength Block</td>
+          </tr>
+          <tr>
+            <td class="day">Thu</td>
+            <td>Open Platform</td>
+            <td>Hypertrophy Hour</td>
+            <td>Form Clinic</td>
+            <td>Strength Block</td>
+          </tr>
+          <tr>
+            <td class="day">Fri</td>
+            <td>Foundations</td>
+            <td>Open Platform</td>
+            <td>Meet Prep</td>
+            <td>Open Platform</td>
+          </tr>
+          <tr>
+            <td class="day">Sat</td>
+            <td>Open Platform</td>
+            <td>Strength Block</td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- TRAINERS -->
+<section id="trainers">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">The Coaching Staff</div>
+        <h2>Lifters who coach.</h2>
+      </div>
+      <p>Every coach at Ironclad competes. They program what they know works on the platform, not just in theory.</p>
+    </div>
+
+    <div class="trainer-grid">
+      <div class="trainer-card reveal">
+        <div class="trainer-photo">
+          <div class="trainer-mono">UF</div>
+          <div class="trainer-best mono">TOTAL: 740KG</div>
+        </div>
+        <div class="trainer-info">
+          <h3>Usman Farooq</h3>
+          <div class="trainer-role">Head Coach · Powerlifting</div>
+          <p class="bio">National-level competitor, 9 years coaching. Runs the Meet Prep and Strength Block programs.</p>
+        </div>
+      </div>
+      <div class="trainer-card reveal">
+        <div class="trainer-photo">
+          <div class="trainer-mono">SK</div>
+          <div class="trainer-best mono">TOTAL: 485KG</div>
+        </div>
+        <div class="trainer-info">
+          <h3>Sana Khalid</h3>
+          <div class="trainer-role">Coach · Technique &amp; Beginners</div>
+          <p class="bio">Specializes in lifter onboarding and the Foundations program. Certified in biomechanics and bracing technique.</p>
+        </div>
+      </div>
+      <div class="trainer-card reveal">
+        <div class="trainer-photo">
+          <div class="trainer-mono">BR</div>
+          <div class="trainer-best mono">TOTAL: 690KG</div>
+        </div>
+        <div class="trainer-info">
+          <h3>Bilal Rashid</h3>
+          <div class="trainer-role">Coach · Strength &amp; Conditioning</div>
+          <p class="bio">Runs Hypertrophy Hour and accessory programming. Former regional record holder in the 93kg class.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Membership</div>
+        <h2>Join the platform.</h2>
+      </div>
+      <p>No long-term contracts. Cancel or pause anytime between blocks.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="price-card reveal">
+        <h3>Open Floor</h3>
+        <div class="price-amount mono">Rs 8,500 <span>/mo</span></div>
+        <div class="price-period mono">BILLED MONTHLY</div>
+        <ul class="price-features">
+          <li>Unlimited Open Platform access</li>
+          <li>Full equipment &amp; plate access</li>
+          <li>1 Form Clinic session / month</li>
+          <li>Locker &amp; chalk station</li>
+        </ul>
+        <a href="#contact" class="price-btn">Get Started</a>
+      </div>
+      <div class="price-card featured reveal">
+        <div class="price-tag">Most Lifters</div>
+        <h3>Programmed</h3>
+        <div class="price-amount mono">Rs 14,000 <span>/mo</span></div>
+        <div class="price-period mono">BILLED MONTHLY</div>
+        <ul class="price-features">
+          <li>Everything in Open Floor</li>
+          <li>Full programmed training block</li>
+          <li>Weekly coach check-ins</li>
+          <li>Max testing every block</li>
+          <li>Priority class booking</li>
+        </ul>
+        <a href="#contact" class="price-btn">Get Started</a>
+      </div>
+      <div class="price-card reveal">
+        <h3>Competitive</h3>
+        <div class="price-amount mono">Rs 22,000 <span>/mo</span></div>
+        <div class="price-period mono">BILLED MONTHLY</div>
+        <ul class="price-features">
+          <li>Everything in Programmed</li>
+          <li>1-on-1 meet prep coaching</li>
+          <li>Attempt selection &amp; meet-day support</li>
+          <li>Video form review</li>
+          <li>Nutrition &amp; cut planning</li>
+        </ul>
+        <a href="#contact" class="price-btn">Get Started</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="section-eyebrow">Get In Touch</div>
+        <h2>Come lift with us.</h2>
+        <p class="lead">Book a free tour, test your maxes on our platforms, and meet the coaching staff before you commit to anything.</p>
+
+        <div class="info-row">
+          <div class="info-label mono">Address</div>
+          <div class="info-val">Plot 14-C, Khayaban-e-Iqbal<span>DHA Phase 5, Karachi</span></div>
+        </div>
+        <div class="info-row">
+          <div class="info-label mono">Hours</div>
+          <div class="info-val">Mon – Sat<span>5:00 AM – 11:00 PM</span></div>
+        </div>
+        <div class="info-row">
+          <div class="info-label mono">Phone</div>
+          <div class="info-val">+92 21 3587 6210<span>WhatsApp preferred</span></div>
+        </div>
+        <div class="info-row">
+          <div class="info-label mono">Email</div>
+          <div class="info-val">train@ironcladbarbell.pk</div>
+        </div>
+      </div>
+
+      <form class="reveal" onsubmit="return false;">
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" type="text" placeholder="Your full name" required>
+        </div>
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input id="phone" type="tel" placeholder="03XX XXXXXXX" required>
+        </div>
+        <div class="field">
+          <label for="interest">Interested In</label>
+          <select id="interest">
+            <option>Open Floor Membership</option>
+            <option>Programmed Training</option>
+            <option>Competitive / Meet Prep</option>
+            <option>Just a Tour</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Tell us about your training background — current lifts, goals, anything we should know."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Request a Tour</button>
+        <div class="form-note">We'll get back to you within one business day.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div class="footer-logo">IRONCLAD<span class="dot">.</span></div>
+    <div class="footer-links">
+      <a href="#about">About</a>
+      <a href="#classes">Training</a>
+      <a href="#trainers">Coaches</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-meta">© 2026 Ironclad Barbell Club, Karachi</div>
+  </div>
+</footer>
+
+<script>
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.15});
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
